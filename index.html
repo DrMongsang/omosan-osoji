@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>表参道 超大掃除計画 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho Pro', serif;
+            background: #f5f5f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #d4d0c8;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        header {
+            background: #2c2c2c;
+            color: #f5f5f0;
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 3px solid #8b7355;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+            font-weight: 400;
+        }
+
+        .subtitle {
+            font-size: 0.95em;
+            opacity: 0.85;
+            letter-spacing: 3px;
+            font-weight: 300;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 30px;
+            background: #fafaf8;
+            border-bottom: 1px solid #e5e3db;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: 300;
+            color: #2c2c2c;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .stat-label {
+            color: #6b6b6b;
+            margin-top: 8px;
+            font-size: 0.85em;
+            letter-spacing: 2px;
+        }
+
+        .nav-bar {
+            padding: 25px 40px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e3db;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .gallery-btn {
+            padding: 12px 28px;
+            background: #2c2c2c;
+            color: #f5f5f0;
+            border: 1px solid #2c2c2c;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            letter-spacing: 2px;
+            font-family: 'Yu Mincho', serif;
+        }
+
+        .gallery-btn:hover {
+            background: #8b7355;
+            border-color: #8b7355;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            border: 1px solid #2c2c2c;
+            background: white;
+            color: #2c2c2c;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 2px;
+            font-size: 0.85em;
+        }
+
+        .filter-btn:hover {
+            background: #fafaf8;
+        }
+
+        .filter-btn.active {
+            background: #2c2c2c;
+            color: #f5f5f0;
+        }
+
+        .tasks {
+            padding: 40px;
+        }
+
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-header {
+            font-size: 1.3em;
+            font-weight: 400;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #2c2c2c;
+            color: #2c2c2c;
+            letter-spacing: 4px;
+        }
+
+        .task-card {
+            background: #fafaf8;
+            border: 1px solid #e5e3db;
+            border-left: 3px solid #8b7355;
+            padding: 20px 25px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: start;
+            gap: 18px;
+        }
+
+        .task-card:hover {
+            background: #ffffff;
+            border-left-color: #2c2c2c;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .task-card.completed {
+            opacity: 0.5;
+            background: #f5f5f0;
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .task-name {
+            font-size: 1.05em;
+            font-weight: 400;
+            color: #2c2c2c;
+            letter-spacing: 1px;
+        }
+
+        .task-tag {
+            padding: 6px 16px;
+            font-size: 0.75em;
+            letter-spacing: 2px;
+            border: 1px solid;
+        }
+
+        .tag-儀式 {
+            background: transparent;
+            color: #c44536;
+            border-color: #c44536;
+        }
+
+        .tag-掃除 {
+            background: transparent;
+            color: #2c2c2c;
+            border-color: #2c2c2c;
+        }
+
+        .tag-整理収納 {
+            background: transparent;
+            color: #6b8e23;
+            border-color: #6b8e23;
+        }
+
+        .task-concept {
+            color: #6b6b6b;
+            font-size: 0.9em;
+            line-height: 1.7;
+            margin-top: 8px;
+        }
+
+        .task-id {
+            color: #9b9b9b;
+            font-size: 0.75em;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e3db;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2c2c2c;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: #f5f5f0;
+            font-size: 0.7em;
+            letter-spacing: 1px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 44, 44, 0.85);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .modal-content {
+            max-width: 1400px;
+            margin: 40px auto;
+            background: #fafaf8;
+            border: 1px solid #d4d0c8;
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2c2c2c;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            font-weight: 400;
+            color: #2c2c2c;
+            letter-spacing: 6px;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #2c2c2c;
+            background: transparent;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #2c2c2c;
+        }
+
+        .close-btn:hover {
+            background: #2c2c2c;
+            color: #f5f5f0;
+        }
+
+        .photo-section {
+            margin-bottom: 50px;
+            padding: 35px;
+            background: #ffffff;
+            border: 1px solid #e5e3db;
+        }
+
+        .photo-section-title {
+            font-size: 1.3em;
+            font-weight: 400;
+            color: #2c2c2c;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            border-bottom: 1px solid #e5e3db;
+            padding-bottom: 12px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .photo-box {
+            background: #fafaf8;
+            border: 1px solid #d4d0c8;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .photo-box:hover {
+            background: #ffffff;
+        }
+
+        .photo-label {
+            font-size: 1em;
+            font-weight: 400;
+            margin-bottom: 18px;
+            letter-spacing: 3px;
+        }
+
+        .photo-label.before {
+            color: #c44536;
+        }
+
+        .photo-label.after {
+            color: #6b8e23;
+        }
+
+        .photo-upload-btn {
+            padding: 10px 24px;
+            background: #2c2c2c;
+            color: #f5f5f0;
+            border: 1px solid #2c2c2c;
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: all 0.2s;
+            font-size: 0.85em;
+            letter-spacing: 2px;
+            font-family: 'Yu Mincho', serif;
+        }
+
+        .photo-upload-btn:hover {
+            background: #8b7355;
+            border-color: #8b7355;
+        }
+
+        .photo-preview {
+            max-width: 100%;
+            max-height: 400px;
+            margin-top: 15px;
+            border: 1px solid #d4d0c8;
+        }
+
+        .photo-delete-btn {
+            margin-top: 12px;
+            padding: 8px 18px;
+            background: transparent;
+            color: #c44536;
+            border: 1px solid #c44536;
+            cursor: pointer;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .photo-delete-btn:hover {
+            background: #c44536;
+            color: #f5f5f0;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            h1 {
+                font-size: 1.6em;
+                letter-spacing: 4px;
+            }
+
+            .subtitle {
+                letter-spacing: 2px;
+            }
+
+            header {
+                padding: 35px 25px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .tasks {
+                padding: 25px 20px;
+            }
+
+            .nav-bar {
+                padding: 20px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 20px 10px;
+                padding: 30px 20px;
+            }
+
+            .modal-title {
+                font-size: 1.3em;
+                letter-spacing: 3px;
+            }
+
+            .category-header {
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧹 表参道 超大掃除計画</h1>
+            <p class="subtitle">年末儀式タスクマネージャー 2025</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="totalTasks">35</div>
+                <div class="stat-label">総タスク数</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="completedTasks">0</div>
+                <div class="stat-label">完了</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="progressPercent">0%</div>
+                <div class="stat-label">進捗率</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%">0%</div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">すべて</button>
+                <button class="filter-btn" data-filter="儀式">儀式</button>
+                <button class="filter-btn" data-filter="掃除">掃除</button>
+                <button class="filter-btn" data-filter="整理収納">整理収納</button>
+            </div>
+            <button class="gallery-btn" id="galleryBtn">📸 Before/After ギャラリー</button>
+        </div>
+
+        <div class="tasks" id="tasksContainer"></div>
+    </div>
+
+    <div class="modal" id="galleryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">📸 Before/After ギャラリー</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div id="photoSectionsContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        const tasks = [
+            {id: 1, category: "導入", task_name: "全照明ON・BGMオフ・掃除モード切替", tag: "儀式", concept_note: "作業ではなく年末儀式へ切り替える"},
+            {id: 2, category: "入口", task_name: "入口ガラス 内外両面 全面拭き", tag: "掃除", concept_note: "第一印象を年内でリセット"},
+            {id: 3, category: "入口", task_name: "ドア取っ手・ドア下部 拭き", tag: "掃除", concept_note: "外界との接点を浄化"},
+            {id: 4, category: "店内", task_name: "ミラー 縁・裏・金具まで完全清掃", tag: "掃除", concept_note: "自分と向き合う場所を曇らせない"},
+            {id: 5, category: "床", task_name: "店内床 掃除機 全面", tag: "掃除", concept_note: "汚れの母数を先に消す"},
+            {id: 6, category: "床", task_name: "店内床 水拭き 全面", tag: "掃除", concept_note: "視界の下を一度白に戻す"},
+            {id: 7, category: "床", task_name: "床WAX施工", tag: "掃除", concept_note: "年をまたぐための表面設計"},
+            {id: 8, category: "床", task_name: "WAX後 柄つきでムラ・表情チェック", tag: "儀式", concept_note: "仕上げは見るためにやる"},
+            {id: 9, category: "フィッティング", task_name: "フィッティング床 掃除機→水拭き", tag: "掃除", concept_note: "信頼が決まる聖域の基盤"},
+            {id: 10, category: "フィッティング", task_name: "フィッティング カーテン・扉 手垢拭き", tag: "掃除", concept_note: "触れた記憶を消す"},
+            {id: 11, category: "フィッティング", task_name: "フィッティング 椅子 座面・脚・裏 清掃", tag: "掃除", concept_note: "安心して座れる状態に戻す"},
+            {id: 12, category: "カウンター", task_name: "カウンター 全出し→天板・側面・下部 清掃", tag: "掃除", concept_note: "判断の中心を一度空にする"},
+            {id: 13, category: "カウンター", task_name: "カウンター周辺（足元・配線相当）清掃", tag: "掃除", concept_note: "視界ノイズを除去"},
+            {id: 14, category: "什器", task_name: "棚上（見えない上面）埃取り", tag: "掃除", concept_note: "年末感を作る隠し仕事"},
+            {id: 15, category: "什器", task_name: "照明（スポット・レール）埃取り", tag: "掃除", concept_note: "清潔感の正体"},
+            {id: 16, category: "什器", task_name: "ハンガー上部・フック埃取り", tag: "掃除", concept_note: "商品以前の環境整備"},
+            {id: 17, category: "什器", task_name: "エアコン フィルター清掃", tag: "掃除", concept_note: "空気を年越しさせない"},
+            {id: 18, category: "商品", task_name: "商品 全品 手に取って埃落とし", tag: "掃除", concept_note: "触れる覚悟を持つ"},
+            {id: 19, category: "バックヤード", task_name: "バックヤード床 掃除機→水拭き", tag: "掃除", concept_note: "裏側も最低限リセット"},
+            {id: 20, category: "バックヤード", task_name: "物をカテゴリ別に全体並べ直し", tag: "整理収納", concept_note: "整理収納はここから始まる"},
+            {id: 21, category: "バックヤード", task_name: "迷う物を一時退避ボックスへ", tag: "整理収納", concept_note: "判断を止めない設計"},
+            {id: 22, category: "バックヤード", task_name: "棚・ラックごとに置きルール決定", tag: "整理収納", concept_note: "迷いを未来に残さない"},
+            {id: 23, category: "バックヤード", task_name: "床直置き物を全撤去（棚・箱へ）", tag: "整理収納", concept_note: "動線を取り戻す"},
+            {id: 24, category: "バックヤード", task_name: "仮置きゾーンを1か所だけ正式化", tag: "整理収納", concept_note: "散らかりの発生源を制御"},
+            {id: 25, category: "トイレ", task_name: "便器内部 フチ裏まで洗浄", tag: "掃除", concept_note: "年の穢れを落とす"},
+            {id: 26, category: "トイレ", task_name: "便座・操作部・ホルダー等 アルコール拭き", tag: "掃除", concept_note: "無意識接触点の浄化"},
+            {id: 27, category: "トイレ", task_name: "トイレ床 掃除機→水拭き", tag: "掃除", concept_note: "最後に残る清潔感"},
+            {id: 28, category: "トイレ", task_name: "壁（腰まで）・ドア内側・取っ手拭き", tag: "掃除", concept_note: "視界の端を白に"},
+            {id: 29, category: "トイレ", task_name: "換気扇・照明カバー埃取り", tag: "掃除", concept_note: "見えない年末処理"},
+            {id: 30, category: "トイレ", task_name: "消臭・芳香（クイックル＋バブルスタンプ）", tag: "儀式", concept_note: "完了のサイン"},
+            {id: 31, category: "締め", task_name: "カウンター中心 Before/After 撮影", tag: "儀式", concept_note: "差分を記録する"},
+            {id: 32, category: "締め", task_name: "入口から無言で一周し気になる所だけ追加拭き", tag: "儀式", concept_note: "最終品質チェック"},
+            {id: 33, category: "締め", task_name: "やった/やらなかったをチェックリスト保存", tag: "整理収納", concept_note: "知見を次に渡す"},
+            {id: 34, category: "締め", task_name: "年末用 最終タスクリストを1枚にまとめる", tag: "整理収納", concept_note: "思想を形式知に"},
+            {id: 35, category: "締め", task_name: "2分単位タイムラインへ落とし込み", tag: "整理収納", concept_note: "再現可能な型にする"}
+        ];
+
+        let completedTasksSet = new Set();
+        let currentFilter = 'all';
+        let photos = {};
+
+        function initTasks() {
+            const savedCompleted = localStorage.getItem('completedTasks');
+            if (savedCompleted) {
+                completedTasksSet = new Set(JSON.parse(savedCompleted));
+            }
+            const savedPhotos = localStorage.getItem('beforeAfterPhotos');
+            if (savedPhotos) {
+                photos = JSON.parse(savedPhotos);
+            }
+            renderTasks();
+            updateStats();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            container.innerHTML = '';
+
+            const categories = [...new Set(tasks.map(t => t.category))];
+
+            categories.forEach(category => {
+                const categoryTasks = tasks.filter(t => t.category === category);
+                const visibleTasks = categoryTasks.filter(t =>
+                    currentFilter === 'all' || t.tag === currentFilter
+                );
+
+                if (visibleTasks.length === 0) return;
+
+                const section = document.createElement('div');
+                section.className = 'category-section';
+
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.textContent = category;
+                section.appendChild(header);
+
+                visibleTasks.forEach(task => {
+                    const card = document.createElement('div');
+                    card.className = 'task-card';
+                    if (completedTasksSet.has(task.id)) {
+                        card.classList.add('completed');
+                    }
+
+                    card.innerHTML = `
+                        <input type="checkbox" class="task-checkbox"
+                               data-id="${task.id}"
+                               ${completedTasksSet.has(task.id) ? 'checked' : ''}>
+                        <div class="task-content">
+                            <div class="task-header">
+                                <div class="task-name">${task.task_name}</div>
+                                <span class="task-tag tag-${task.tag}">${task.tag}</span>
+                            </div>
+                            <div class="task-concept">${task.concept_note}</div>
+                            <div class="task-id">Task #${task.id}</div>
+                        </div>
+                    `;
+
+                    section.appendChild(card);
+                });
+
+                container.appendChild(section);
+            });
+
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', handleCheckboxChange);
+            });
+        }
+
+        function handleCheckboxChange(e) {
+            const taskId = parseInt(e.target.dataset.id);
+
+            if (e.target.checked) {
+                completedTasksSet.add(taskId);
+            } else {
+                completedTasksSet.delete(taskId);
+            }
+
+            localStorage.setItem('completedTasks', JSON.stringify([...completedTasksSet]));
+
+            const card = e.target.closest('.task-card');
+            card.classList.toggle('completed', e.target.checked);
+
+            updateStats();
+        }
+
+        function updateStats() {
+            const total = tasks.length;
+            const completed = completedTasksSet.size;
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById('totalTasks').textContent = total;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('progressPercent').textContent = percent + '%';
+
+            const progressFill = document.getElementById('progressFill');
+            progressFill.style.width = percent + '%';
+            progressFill.textContent = percent + '%';
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                renderTasks();
+            });
+        });
+
+        // Gallery Modal Functions
+        const galleryModal = document.getElementById('galleryModal');
+        const galleryBtn = document.getElementById('galleryBtn');
+        const closeModal = document.getElementById('closeModal');
+
+        galleryBtn.addEventListener('click', () => {
+            renderGallery();
+            galleryModal.classList.add('active');
+        });
+
+        closeModal.addEventListener('click', () => {
+            galleryModal.classList.remove('active');
+        });
+
+        galleryModal.addEventListener('click', (e) => {
+            if (e.target === galleryModal) {
+                galleryModal.classList.remove('active');
+            }
+        });
+
+        function renderGallery() {
+            const container = document.getElementById('photoSectionsContainer');
+            container.innerHTML = '';
+
+            const categories = [...new Set(tasks.map(t => t.category))];
+            const photoCategories = ['入口', '店内', '床', 'フィッティング', 'カウンター', '什器', 'バックヤード', 'トイレ'];
+
+            photoCategories.forEach(category => {
+                const section = document.createElement('div');
+                section.className = 'photo-section';
+
+                section.innerHTML = `
+                    <div class="photo-section-title">${category}</div>
+                    <div class="photo-grid">
+                        <div class="photo-box">
+                            <div class="photo-label before">BEFORE</div>
+                            <input type="file" id="before-${category}" accept="image/*" style="display:none">
+                            <button class="photo-upload-btn" onclick="document.getElementById('before-${category}').click()">
+                                写真をアップロード
+                            </button>
+                            <div id="preview-before-${category}"></div>
+                        </div>
+                        <div class="photo-box">
+                            <div class="photo-label after">AFTER</div>
+                            <input type="file" id="after-${category}" accept="image/*" style="display:none">
+                            <button class="photo-upload-btn" onclick="document.getElementById('after-${category}').click()">
+                                写真をアップロード
+                            </button>
+                            <div id="preview-after-${category}"></div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(section);
+
+                // Add event listeners
+                const beforeInput = document.getElementById(`before-${category}`);
+                const afterInput = document.getElementById(`after-${category}`);
+
+                beforeInput.addEventListener('change', (e) => handlePhotoUpload(e, category, 'before'));
+                afterInput.addEventListener('change', (e) => handlePhotoUpload(e, category, 'after'));
+
+                // Load existing photos
+                loadPhoto(category, 'before');
+                loadPhoto(category, 'after');
+            });
+        }
+
+        function handlePhotoUpload(event, category, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                if (!photos[category]) {
+                    photos[category] = {};
+                }
+                photos[category][type] = e.target.result;
+                localStorage.setItem('beforeAfterPhotos', JSON.stringify(photos));
+                loadPhoto(category, type);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function loadPhoto(category, type) {
+            const previewDiv = document.getElementById(`preview-${type}-${category}`);
+            if (!previewDiv) return;
+
+            if (photos[category] && photos[category][type]) {
+                previewDiv.innerHTML = `
+                    <img src="${photos[category][type]}" class="photo-preview" alt="${type} photo">
+                    <br>
+                    <button class="photo-delete-btn" onclick="deletePhoto('${category}', '${type}')">
+                        削除
+                    </button>
+                `;
+            } else {
+                previewDiv.innerHTML = '<p style="color: #a0aec0; margin-top: 10px;">写真が未登録です</p>';
+            }
+        }
+
+        function deletePhoto(category, type) {
+            if (photos[category]) {
+                delete photos[category][type];
+                if (Object.keys(photos[category]).length === 0) {
+                    delete photos[category];
+                }
+                localStorage.setItem('beforeAfterPhotos', JSON.stringify(photos));
+                loadPhoto(category, type);
+            }
+        }
+
+        // Make deletePhoto available globally
+        window.deletePhoto = deletePhoto;
+
+        initTasks();
+    </script>
+</body>
+</html>
